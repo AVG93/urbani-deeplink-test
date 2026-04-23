@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Abrir Urbani</title>
+</head>
+<body>
+
+<!--<button onclick="openUrbani()">Abrir Urbani</button>-->
+
+<script>
+function openUrbani() {
+  const appUrl = "urbani://navigate/?fromLatitude=25.1234&fromLongitude=-100.1234&toLatitude=25.5678&toLongitude=-100.5678";
+
+  // Detección de sistema operativo
+  const ua = navigator.userAgent || navigator.vendor || window.opera;
+
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  const isMac = /Macintosh/i.test(ua);
+
+  const storeUrl = (isIOS || isMac)
+    ? "https://apps.apple.com/mx/app/urbani/id1639011692?l=en-GBUrbani"
+    : "https://play.google.com/store/apps/details?id=com.miruta.mty";
+
+  // Intentar abrir la app
+  const start = Date.now();
+  window.location.href = appUrl;
+
+  // Fallback a tienda si no abre
+  setTimeout(() => {
+    const end = Date.now();
+    if (end - start < 2000) {
+      window.location.href = storeUrl;
+    }
+  }, 1500);
+}
+
+setTimeout(() => {
+  openUrbani();
+}, 1000);
+</script>
+
+</body>
+</html>
